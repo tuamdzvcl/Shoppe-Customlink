@@ -1,0 +1,813 @@
+```html
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Công cụ Shopee</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f6fa;
+      color: #333;
+    }
+
+    .container {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 30px 20px;
+    }
+
+    /* ================= TITLE ================= */
+
+    .title {
+      text-align: center;
+      color: #ee4d2d;
+      font-size: 45px;
+      margin-bottom: 30px;
+    }
+
+    /* ================= MENU ================= */
+
+    .menu {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+
+      background: #fff;
+      padding: 15px;
+
+      border-radius: 12px;
+
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+
+      margin-bottom: 25px;
+    }
+
+    .menu li {
+      list-style: none;
+    }
+
+    .menu a {
+      display: block;
+
+      text-decoration: none;
+
+      color: #333;
+
+      font-size: 16px;
+      font-weight: 600;
+
+      padding: 12px 20px;
+
+      border-radius: 8px;
+
+      transition: 0.2s;
+    }
+
+    .menu a:hover {
+      background: #fff1ed;
+      color: #ee4d2d;
+    }
+
+    /* Tab đang được chọn */
+
+    .menu a.active {
+      background: #ee4d2d;
+      color: #fff;
+    }
+
+    /* ================= CONTENT ================= */
+
+    .content-wrapper {
+      background: #fff;
+
+      border-radius: 15px;
+
+      padding: 30px;
+
+      min-height: 400px;
+
+      box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Mặc định ẩn toàn bộ tab */
+
+    .tab-content {
+      display: none;
+    }
+
+    /* Tab đang active */
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .tab-content h2 {
+      color: #ee4d2d;
+      margin-bottom: 10px;
+    }
+
+    .description {
+      color: #777;
+      margin-bottom: 20px;
+    }
+
+    /* ================= FORM ================= */
+
+    textarea {
+      width: 100%;
+      min-height: 180px;
+
+      padding: 15px;
+
+      border: 1px solid #ddd;
+      border-radius: 10px;
+
+      resize: vertical;
+
+      font-size: 16px;
+
+      outline: none;
+    }
+
+    textarea:focus {
+      border-color: #ee4d2d;
+    }
+
+    input {
+      width: 100%;
+
+      padding: 13px 15px;
+
+      border: 1px solid #ddd;
+      border-radius: 8px;
+
+      font-size: 16px;
+
+      margin-bottom: 15px;
+
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #ee4d2d;
+    }
+
+    button {
+      margin-top: 15px;
+
+      padding: 12px 25px;
+
+      border: none;
+      border-radius: 8px;
+
+      background: #ee4d2d;
+
+      color: white;
+
+      font-size: 16px;
+      font-weight: bold;
+
+      cursor: pointer;
+
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #d94324;
+    }
+
+    /* ================= OUTPUT ================= */
+
+    .output {
+      margin-top: 25px;
+
+      background: #f8f8f8;
+
+      border: 1px dashed #ccc;
+
+      border-radius: 10px;
+
+      padding: 20px;
+
+      min-height: 100px;
+    }
+
+    .output-title {
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .output p {
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* ================= MOBILE ================= */
+
+    @media (max-width: 768px) {
+      .title {
+        font-size: 35px;
+      }
+
+      .menu {
+        flex-direction: column;
+      }
+
+      .menu a {
+        text-align: center;
+      }
+
+      .content-wrapper {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1 class="title">Công cụ Shopee</h1>
+
+    <!-- MENU -->
+
+    <ul class="menu">
+      <li>
+        <a href="#comment" class="tab-link active" data-tab="comment">
+          CMT nhiều
+        </a>
+      </li>
+
+     
+
+      <li>
+        <a href="#split" class="tab-link" data-tab="split"> Thêm phụ đề trước link </a>
+      </li>
+
+      <li>
+        <a href="#subtitle" class="tab-link" data-tab="subtitle">
+          Chuyển cmt link  
+        </a>
+      </li>
+      <li>
+        <a href="#post-to-cmt" class="tab-link" data-tab="post-to-cmt">
+          Chuyển Bài viết thành nhiều cmt  
+        </a>
+      </li>
+    </ul>
+
+    <!-- KHUNG HIỂN THỊ -->
+
+    <div class="content-wrapper">
+      <!-- ================= CMT NHIỀU ================= -->
+
+      <div id="comment" class="tab-content active">
+        <h2>CMT nhiều</h2>
+
+        <p class="description">Nhập nội dung để tạo nhiều bình luận.</p>
+
+        <textarea placeholder="Nhập nội dung bình luận..."></textarea>
+
+        <button>Tạo bình luận</button>
+        <button id="copy-comment" style="background-color: #28a745; margin-left: 10px;">Copy kết quả</button>
+
+        <div class="output">
+          <div class="output-title">Kết quả</div>
+
+          <p>Kết quả sẽ hiển thị ở đây...</p>
+        </div>
+      </div>
+
+      <!-- ================= CHUYỂN ĐỔI LINK ================= -->
+
+      <div id="convert" class="tab-content">
+        <h2>Chuyển đổi link Shopee</h2>
+
+        <p class="description">Dán danh sách link Shopee cần chuyển đổi.</p>
+
+        <textarea placeholder="Ví dụ:
+
+https://s.shopee.vn/xxxxx
+https://s.shopee.vn/yyyyy"></textarea>
+
+        <button>Chuyển đổi</button>
+
+        <div class="output">
+          <div class="output-title">Link sau khi chuyển đổi</div>
+
+          <p>Kết quả sẽ hiển thị ở đây...</p>
+        </div>
+      </div>
+
+      <!-- ================= THAY THẾ LINK ================= -->
+
+      <div id="split" class="tab-content">
+        <h2>Thay thế link</h2>
+
+        <p class="description">
+          Dán đoạn văn có chứa link cũ và danh sách link mới. Hệ thống sẽ thay thế link cũ bằng link mới (nếu thiếu, sẽ
+          lấy ngẫu nhiên từ link mới).
+        </p>
+
+        <textarea id="split-text-input" placeholder="Dán nội dung có chứa link cũ vào đây...">🔥 Mẫu này đang được nhiều người quan tâm, xem thử nhé 👇 https://shopee.vn/
+
+🛒 Ai đang tìm sản phẩm này thì tham khảo ở đây nhé 👇 https://shopee.vn/
+
+💸 Đừng mua vội, vào xem giá trước đã 👇 https://shopee.vn/
+
+🔥 Đang có deal khá ngon, mọi người vào xem thử nhé 👇 https://shopee.vn/
+
+👉 Xem giá sản phẩm tại đây nhé: https://shopee.vn/
+
+⭐ Muốn mua thì nhớ xem đánh giá của người mua trước nhé 👇 https://shopee.vn/
+
+🎁 Ai đang cần thì mình để link ở đây cho tiện nhé 👇 https://shopee.vn/
+
+💰 Thấy giá đang khá ổn, mọi người tham khảo thử 👇 https://shopee.vn/
+
+🛍️ Mình để link sản phẩm đây, ai cần thì vào xem nhé 👇 https://shopee.vn/
+
+🔥 Mẫu này nhìn khá ổn áp, xem chi tiết ở đây nhé 👇 https://shopee.vn/
+
+👇 Ai hỏi link thì mình để luôn ở đây nhé: https://shopee.vn/
+
+⚡ Mọi người check thử xem tài khoản có mã giảm không nhé 👇 https://shopee.vn/
+
+💥 Giá này mình thấy khá hời, ai cần thì xem thử 👇 https://shopee.vn/
+
+😍 Mẫu này xinh mà giá cũng dễ chịu, xem ở đây nhé 👇 https://shopee.vn/
+
+🛒 Ai đang phân vân thì vào xem review thực tế trước nhé 👇 https://shopee.vn/
+
+🔥 Mình vừa thấy sản phẩm này, để link cho mọi người tham khảo 👇 https://shopee.vn/
+
+💸 Vào check giá thử nhé, biết đâu đang có voucher 👇 https://shopee.vn/
+
+👉 Link sản phẩm cho mọi người đang hỏi đây nhé: https://shopee.vn/
+
+🎯 Ai đúng lúc đang cần món này thì xem thử nhé 👇 https://shopee.vn/
+
+❤️ Mình để link ở đây, ai cần cứ vào tham khảo nhé 👇 https://shopee.vn/</textarea>
+
+        <textarea id="split-links-input"
+          placeholder="Dán các link mới của bạn vào đây (cách nhau bởi khoảng trắng hoặc xuống dòng)..."
+          style="margin-top: 15px;"></textarea>
+
+        <button id="split-btn">Thay thế link</button>
+        <button id="copy-split" style="background-color: #28a745; margin-left: 10px;">Copy kết quả</button>
+        <button id="copy-split-3" style="background-color: #17a2b8; margin-left: 10px;">Copy 3 mẫu ngẫu nhiên</button>
+        <button id="clear-split" style="background-color: #6c757d; margin-left: 10px;">Xóa văn bản mẫu</button>
+
+        <div class="output">
+          <div class="output-title">Kết quả</div>
+
+          <p id="split-output">Kết quả sẽ hiển thị ở đây...</p>
+        </div>
+      </div>
+
+      <!-- ================= CHUYỂN CMT LINK ================= -->
+
+      <div id="subtitle" class="tab-content">
+        <h2>Chuyển cmt link</h2>
+
+        <p class="description">
+          Dán đoạn văn có chứa link cũ và danh sách link mới. Hệ thống sẽ thay thế link cũ bằng link mới (hỗ trợ random nếu thiếu link).
+        </p>
+
+        <textarea id="cmt-text-input" placeholder="Dán nội dung chứa link cũ vào đây (VD: Sản phẩm A https://... | Sản phẩm B https://...)"></textarea>
+
+        <textarea id="cmt-links-input"
+          placeholder="Dán các link mới của bạn vào đây (cách nhau bởi khoảng trắng hoặc xuống dòng)..."
+          style="margin-top: 15px;"></textarea>
+
+        <button id="cmt-btn">Chuyển cmt link</button>
+        <button id="copy-cmt" style="background-color: #28a745; margin-left: 10px;">Copy kết quả</button>
+        <button id="copy-cmt-3" style="background-color: #17a2b8; margin-left: 10px;">Copy 3 mẫu ngẫu nhiên</button>
+
+        <div class="output">
+          <div class="output-title">Kết quả</div>
+
+          <p id="cmt-output">Kết quả sẽ hiển thị ở đây...</p>
+        </div>
+      </div>
+
+      <!-- ================= CHUYỂN BÀI VIẾT THÀNH NHIỀU CMT ================= -->
+
+      <div id="post-to-cmt" class="tab-content">
+        <h2>Chuyển Bài viết thành nhiều cmt</h2>
+
+        <p class="description">
+          Dán đoạn văn của bạn vào đây. Hệ thống sẽ tự động chuyển các dấu chấm (.) và dấu xuống dòng thành dấu gạch đứng (|) để chia nhỏ bài viết thành nhiều bình luận.
+        </p>
+
+        <textarea id="post-input" placeholder="Dán đoạn văn bản (bài viết) vào đây..."></textarea>
+
+        <textarea id="post-links-input"
+          placeholder="Dán các link mới của bạn vào đây (cách nhau bởi khoảng trắng hoặc xuống dòng)..."
+          style="margin-top: 15px;"></textarea>
+
+        <button id="post-btn">Chuyển đổi</button>
+        <button id="copy-post" style="background-color: #28a745; margin-left: 10px;">Copy kết quả</button>
+        <button id="copy-post-3" style="background-color: #17a2b8; margin-left: 10px;">Copy 3 mẫu ngẫu nhiên</button>
+        <button id="clear-post" style="background-color: #6c757d; margin-left: 10px;">Xóa văn bản</button>
+
+        <div class="output">
+          <div class="output-title">Kết quả</div>
+
+          <p id="post-output">Kết quả sẽ hiển thị ở đây...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Lấy toàn bộ menu
+    const tabLinks = document.querySelectorAll(".tab-link");
+
+    // Lấy toàn bộ nội dung
+    const tabContents = document.querySelectorAll(".tab-content");
+
+    tabLinks.forEach(function (link) {
+      link.addEventListener("click", function (event) {
+        // Không cho trình duyệt load lại trang
+        event.preventDefault();
+
+        // ==============================
+        // 1. Xóa active menu cũ
+        // ==============================
+
+        tabLinks.forEach(function (item) {
+          item.classList.remove("active");
+        });
+
+        // ==============================
+        // 2. Ẩn toàn bộ nội dung
+        // ==============================
+
+        tabContents.forEach(function (content) {
+          content.classList.remove("active");
+        });
+
+        // ==============================
+        // 3. Active menu vừa click
+        // ==============================
+
+        this.classList.add("active");
+
+        // ==============================
+        // 4. Lấy ID tab cần mở
+        // ==============================
+
+        const tabId = this.getAttribute("data-tab");
+
+        // ==============================
+        // 5. Hiển thị nội dung
+        // ==============================
+
+        document.getElementById(tabId).classList.add("active");
+      });
+    });
+
+    // ==============================
+    // XỬ LÝ CHỨC NĂNG: CMT NHIỀU
+    // ==============================
+    const commentTextarea = document.querySelector("#comment textarea");
+    const commentBtn = document.querySelector("#comment button");
+    const commentOutput = document.querySelector("#comment .output p");
+
+    commentBtn.addEventListener("click", () => {
+      const text = commentTextarea.value.trim();
+      if (!text) {
+        commentOutput.textContent = "Kết quả sẽ hiển thị ở đây...";
+        return;
+      }
+
+      // Thêm dấu "|" vào trước mỗi "http://" hoặc "https://"
+      let result = text.replace(/(https?:\/\/)/g, "|$1");
+
+      // Loại bỏ dấu "|" ở ngay đầu chuỗi nếu có
+      if (result.startsWith("|")) {
+        result = result.substring(1);
+      }
+
+      commentOutput.innerText = result;
+    });
+
+    const commentCopyBtn = document.querySelector("#copy-comment");
+    commentCopyBtn.addEventListener("click", () => {
+      const textToCopy = commentOutput.innerText;
+      if (!textToCopy || textToCopy === "Kết quả sẽ hiển thị ở đây...") {
+        alert("Chưa có kết quả để copy!");
+        return;
+      }
+
+      navigator.clipboard.writeText(textToCopy).then(() => {
+        const originalText = commentCopyBtn.innerText;
+        commentCopyBtn.innerText = "Đã copy!";
+        setTimeout(() => {
+          commentCopyBtn.innerText = originalText;
+        }, 2000);
+      }).catch(err => {
+        alert("Lỗi copy: " + err);
+      });
+    });
+
+    // ==============================
+    // XỬ LÝ CHỨC NĂNG: THAY THẾ LINK
+    // ==============================
+    const splitTextInput = document.querySelector("#split-text-input");
+    const splitLinksInput = document.querySelector("#split-links-input");
+    const splitBtn = document.querySelector("#split-btn");
+    const splitOutput = document.querySelector("#split-output");
+    const copySplitBtn = document.querySelector("#copy-split");
+    const copySplit3Btn = document.querySelector("#copy-split-3");
+    const clearSplitBtn = document.querySelector("#clear-split");
+
+    clearSplitBtn.addEventListener("click", () => {
+      splitTextInput.value = "";
+      splitTextInput.focus();
+    });
+
+    splitBtn.addEventListener("click", () => {
+      const text = splitTextInput.value;
+      const linksText = splitLinksInput.value;
+
+      if (!text) {
+        splitOutput.textContent = "Vui lòng dán nội dung cần thay thế link.";
+        return;
+      }
+
+      // Tách các link mới dựa vào khoảng trắng hoặc xuống dòng
+      const newLinks = linksText.split(/\s+/).filter(l => l.trim() !== "");
+      if (newLinks.length === 0) {
+        splitOutput.textContent = "Vui lòng dán ít nhất 1 link mới để thay thế.";
+        return;
+      }
+
+      let linkIndex = 0;
+
+      // Tìm các link trong đoạn text (bắt đầu bằng http hoặc https)
+      let result = text.replace(/(https?:\/\/[^\s\|]+)/g, (match) => {
+        let replacement = "";
+        if (linkIndex < newLinks.length) {
+          replacement = newLinks[linkIndex];
+          linkIndex++;
+        } else {
+          // Random link trong danh sách nếu đã hết
+          const randomIndex = Math.floor(Math.random() * newLinks.length);
+          replacement = newLinks[randomIndex];
+        }
+        return replacement;
+      });
+
+      // Tách các đoạn bằng dấu xuống dòng và nối lại bằng dấu |
+      result = result.split(/\n+/).map(line => line.trim()).filter(line => line !== "").join("|");
+
+      splitOutput.innerText = result;
+    });
+
+    copySplitBtn.addEventListener("click", () => {
+      const textToCopy = splitOutput.innerText;
+      if (!textToCopy || textToCopy.startsWith("Kết quả sẽ hiển thị") || textToCopy.startsWith("Vui lòng")) {
+        alert("Chưa có kết quả để copy!");
+        return;
+      }
+
+      navigator.clipboard.writeText(textToCopy).then(() => {
+        const originalText = copySplitBtn.innerText;
+        copySplitBtn.innerText = "Đã copy!";
+        setTimeout(() => {
+          copySplitBtn.innerText = originalText;
+        }, 2000);
+      }).catch(err => {
+        alert("Lỗi copy: " + err);
+      });
+    });
+
+    copySplit3Btn.addEventListener("click", () => {
+      const textToCopy = splitOutput.innerText;
+      if (!textToCopy || textToCopy.startsWith("Kết quả sẽ hiển thị") || textToCopy.startsWith("Vui lòng")) {
+        alert("Chưa có kết quả để copy!");
+        return;
+      }
+
+      // Tách văn bản thành các khối dựa trên dấu |
+      const lines = textToCopy.split("|").map(line => line.trim()).filter(line => line !== "");
+      
+      if (lines.length === 0) {
+        alert("Không có văn bản nào để copy!");
+        return;
+      }
+
+      // Chọn ngẫu nhiên tối đa 3 dòng
+      const numToCopy = Math.min(3, lines.length);
+      const shuffled = lines.sort(() => 0.5 - Math.random());
+      const selectedLines = shuffled.slice(0, numToCopy);
+      
+      const finalText = selectedLines.join("|");
+
+      navigator.clipboard.writeText(finalText).then(() => {
+        const originalText = copySplit3Btn.innerText;
+        copySplit3Btn.innerText = "Đã copy 3 mẫu!";
+        setTimeout(() => {
+          copySplit3Btn.innerText = originalText;
+        }, 2000);
+      }).catch(err => {
+        alert("Lỗi copy: " + err);
+      });
+    });
+
+    // ==============================
+    // XỬ LÝ CHỨC NĂNG: CHUYỂN CMT LINK
+    // ==============================
+    const cmtTextInput = document.querySelector("#cmt-text-input");
+    const cmtLinksInput = document.querySelector("#cmt-links-input");
+    const cmtBtn = document.querySelector("#cmt-btn");
+    const cmtOutput = document.querySelector("#cmt-output");
+    const copyCmtBtn = document.querySelector("#copy-cmt");
+    const copyCmt3Btn = document.querySelector("#copy-cmt-3");
+
+    cmtBtn.addEventListener("click", () => {
+      const text = cmtTextInput.value;
+      const linksText = cmtLinksInput.value;
+
+      if (!text) {
+        cmtOutput.textContent = "Vui lòng dán nội dung cần thay thế link.";
+        return;
+      }
+
+      const newLinks = linksText.split(/\s+/).filter(l => l.trim() !== "");
+      if (newLinks.length === 0) {
+        cmtOutput.textContent = "Vui lòng dán ít nhất 1 link mới để thay thế.";
+        return;
+      }
+
+      let linkIndex = 0;
+      const result = text.replace(/(https?:\/\/[^\s\|]+)/g, (match) => {
+        let replacement = "";
+        if (linkIndex < newLinks.length) {
+          replacement = newLinks[linkIndex];
+          linkIndex++;
+        } else {
+          const randomIndex = Math.floor(Math.random() * newLinks.length);
+          replacement = newLinks[randomIndex];
+        }
+        return replacement;
+      });
+
+      cmtOutput.innerText = result;
+    });
+
+    copyCmtBtn.addEventListener("click", () => {
+      const textToCopy = cmtOutput.innerText;
+      if (!textToCopy || textToCopy.startsWith("Kết quả sẽ hiển thị") || textToCopy.startsWith("Vui lòng")) {
+        alert("Chưa có kết quả để copy!");
+        return;
+      }
+      navigator.clipboard.writeText(textToCopy).then(() => {
+        const originalText = copyCmtBtn.innerText;
+        copyCmtBtn.innerText = "Đã copy!";
+        setTimeout(() => copyCmtBtn.innerText = originalText, 2000);
+      }).catch(err => alert("Lỗi copy: " + err));
+    });
+
+    copyCmt3Btn.addEventListener("click", () => {
+      const textToCopy = cmtOutput.innerText;
+      if (!textToCopy || textToCopy.startsWith("Kết quả sẽ hiển thị") || textToCopy.startsWith("Vui lòng")) {
+        alert("Chưa có kết quả để copy!");
+        return;
+      }
+
+      const lines = textToCopy.split("|").map(line => line.trim()).filter(line => line !== "");
+      if (lines.length === 0) {
+        alert("Không có văn bản nào để copy!");
+        return;
+      }
+
+      const numToCopy = Math.min(3, lines.length);
+      const shuffled = lines.sort(() => 0.5 - Math.random());
+      const selectedLines = shuffled.slice(0, numToCopy);
+      
+      const finalText = selectedLines.join(" | ");
+
+      navigator.clipboard.writeText(finalText).then(() => {
+        const originalText = copyCmt3Btn.innerText;
+        copyCmt3Btn.innerText = "Đã copy 3 mẫu!";
+        setTimeout(() => copyCmt3Btn.innerText = originalText, 2000);
+      }).catch(err => alert("Lỗi copy: " + err));
+    });
+
+    // ==============================
+    // XỬ LÝ CHỨC NĂNG: CHUYỂN BÀI VIẾT THÀNH NHIỀU CMT
+    // ==============================
+    const postInput = document.querySelector("#post-input");
+    const postLinksInput = document.querySelector("#post-links-input");
+    const postBtn = document.querySelector("#post-btn");
+    const postOutput = document.querySelector("#post-output");
+    const copyPostBtn = document.querySelector("#copy-post");
+    const copyPost3Btn = document.querySelector("#copy-post-3");
+    const clearPostBtn = document.querySelector("#clear-post");
+
+    clearPostBtn.addEventListener("click", () => {
+      postInput.value = "";
+      postInput.focus();
+    });
+
+    postBtn.addEventListener("click", () => {
+      let text = postInput.value;
+      const linksText = postLinksInput.value;
+
+      if (!text.trim()) {
+        postOutput.textContent = "Vui lòng dán nội dung bài viết.";
+        return;
+      }
+
+      // Đọc các link mới
+      const newLinks = linksText.split(/\s+/).filter(l => l.trim() !== "");
+      let linkIndex = 0;
+
+      // Thay thế link tuần tự (theo thứ tự lặp lại)
+      let textWithNewLinks = text.replace(/(https?:\/\/[^\s\|]+)/g, (match) => {
+        if (newLinks.length > 0) {
+          const replacement = newLinks[linkIndex % newLinks.length];
+          linkIndex++;
+          return replacement;
+        }
+        return match;
+      });
+
+      // Tách văn bản thành các phần: URL và Không phải URL
+      const tokens = textWithNewLinks.split(/(https?:\/\/[^\s\|]+)/g);
+      
+      for (let i = 0; i < tokens.length; i++) {
+        // Các phần văn bản bình thường nằm ở vị trí chẵn (0, 2, 4...)
+        if (i % 2 === 0) {
+          // Đổi dấu chấm và xuống dòng thành dấu |
+          tokens[i] = tokens[i].replace(/[\.\n]+/g, "|");
+        }
+      }
+      
+      // Ghép lại thành một chuỗi duy nhất
+      const processedText = tokens.join("");
+
+      // Cắt chuỗi dựa trên dấu |, loại bỏ khoảng trắng thừa và các đoạn rỗng
+      const segments = processedText.split("|").map(s => s.trim()).filter(s => s !== "");
+      
+      // Ghép lại bằng dấu |
+      postOutput.innerText = segments.join(" | ");
+    });
+
+    copyPostBtn.addEventListener("click", () => {
+      const textToCopy = postOutput.innerText;
+      if (!textToCopy || textToCopy.startsWith("Kết quả sẽ hiển thị") || textToCopy.startsWith("Vui lòng")) {
+        alert("Chưa có kết quả để copy!");
+        return;
+      }
+      navigator.clipboard.writeText(textToCopy).then(() => {
+        const originalText = copyPostBtn.innerText;
+        copyPostBtn.innerText = "Đã copy!";
+        setTimeout(() => copyPostBtn.innerText = originalText, 2000);
+      }).catch(err => alert("Lỗi copy: " + err));
+    });
+
+    copyPost3Btn.addEventListener("click", () => {
+      const textToCopy = postOutput.innerText;
+      if (!textToCopy || textToCopy.startsWith("Kết quả sẽ hiển thị") || textToCopy.startsWith("Vui lòng")) {
+        alert("Chưa có kết quả để copy!");
+        return;
+      }
+
+      const lines = textToCopy.split("|").map(line => line.trim()).filter(line => line !== "");
+      if (lines.length === 0) {
+        alert("Không có văn bản nào để copy!");
+        return;
+      }
+
+      const numToCopy = Math.min(3, lines.length);
+      const shuffled = lines.sort(() => 0.5 - Math.random());
+      const selectedLines = shuffled.slice(0, numToCopy);
+      
+      const finalText = selectedLines.join(" | ");
+
+      navigator.clipboard.writeText(finalText).then(() => {
+        const originalText = copyPost3Btn.innerText;
+        copyPost3Btn.innerText = "Đã copy 3 mẫu!";
+        setTimeout(() => copyPost3Btn.innerText = originalText, 2000);
+      }).catch(err => alert("Lỗi copy: " + err));
+    });
+  </script>
+</body>
+
+</html>
+```
